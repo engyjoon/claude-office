@@ -54,6 +54,16 @@ struct SessionCueTests {
         ("Which one do you prefer?)", true),
         ("고쳤어요.\n\n```swift\nlet x = 1 // 왜?\n```", false),
         ("테스트 314개가 통과했어요.", false),
+        // 맺음말은 답변 필요가 아님 (2026-12-01)
+        ("고쳤어요.\n\n문제가 있으면 알려 주세요.", false),
+        ("Fixed it. Let me know if you'd like any changes.", false),
+        ("정리를 마쳤어요. 더 궁금한 점 있으신가요?", false),
+        ("Done.\n\nAnything else?", false),
+        // 조건 없는 부탁, 맺음말 뒤의 진짜 질문은 그대로 답변 필요
+        ("두 안을 만들었어요. 어느 쪽이 좋은지 알려 주세요.", true),
+        ("문제가 있으면 알려 주세요. 그리고 지금 푸시할까요?", true),
+        ("원하시면 지금 푸시할까요?", true),
+        ("Let me know which one you prefer.", true),
     ])
     func asksUser(message: String, expected: Bool) {
         #expect(ReplyRequest.asksUser(message) == expected)
