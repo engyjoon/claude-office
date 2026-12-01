@@ -79,7 +79,7 @@ struct SessionCueTests {
 
     // MARK: - 상태
 
-    @Test("질문으로 끝나면 답변 필요, 새 요청을 보내면 풀린다. 캐릭터를 눌러도 답변 필요는 그대로")
+    @Test("질문으로 끝나면 답변 필요, 새 요청을 보내면 풀린다")
     func replyCue() {
         var h = EngineHarness()
         h.send(prompt, at: 0)
@@ -90,12 +90,24 @@ struct SessionCueTests {
         #expect(rows[0].status == .awaitingReply && rows[0].status.tone == .reply)
         #expect(rows[0].since == Fixture.epoch.addingTimeInterval(5))
 
-        _ = h.engine.acknowledge(SessionID("s1"), at: Fixture.epoch.addingTimeInterval(6))
-        #expect(cue(h) == .reply)
-
         let directives = h.send(prompt, at: 10)
         #expect(cue(h) == nil)
         #expect(lastBadge(directives.filter { $0.agent == lead }.map(\.action)) == .some(nil))
+    }
+
+    @Test("캐릭터를 누르면(응답을 봄) 답변 필요도 풀리고 배지를 거둔다 (2026-12-01)")
+    func replyCueAcknowledged() {
+        var h = EngineHarness()
+        h.send(prompt, at: 0)
+        h.send(stop("어느 쪽으로 할까요?"), at: 5)
+        #expect(cue(h) == .reply)
+        let directives = h.engine.acknowledge(SessionID("s1"), at: Fixture.epoch.addingTimeInterval(6))
+        #expect(cue(h) == nil)
+        #expect(lastBadge(directives.filter { $0.agent == lead }.map(\.action)) == .some(nil))
+        // 다음 응답이 다시 질문으로 끝나면 또 답변 필요
+        h.send(prompt, at: 10)
+        h.send(stop("이대로 갈까요?"), at: 15)
+        #expect(cue(h) == .reply)
     }
 
     @Test("그냥 끝나면 확인 안 함, 캐릭터를 누르면(확인) 풀린다")

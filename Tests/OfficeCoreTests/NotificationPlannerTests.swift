@@ -356,7 +356,7 @@ struct NotificationPlannerTests {
         _ = desktop(&office, viewing: true)
         office.send(hook.make("UserPromptSubmit", ["prompt": "x"]))
         #expect(posts(office.send(ask())).isEmpty)
-        #expect(office.engine.state.lead(of: SessionID("s1"))?.cue == .reply)
+        #expect(office.engine.state.lead(of: SessionID("s1"))?.cue == nil)  // 보고 있으니 "?"도 없음 (2026-12-01)
         // 다른 세션으로 옮겨 가도 이미 본 응답이라 띄우지 않음
         #expect(posts(desktop(&office, reply: true)).isEmpty)
     }
