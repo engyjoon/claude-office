@@ -47,7 +47,7 @@ make install
 
 처음이거나 막히면 **[docs/INSTALL.md](docs/INSTALL.md)**에 시작 전 확인, Xcode 준비, 문제 해결까지 자세히 있습니다.
 
-> **Claude Code에게 맡기기:** 클론한 폴더에서 Claude Code를 열고 "이 앱 설치하는 거 도와줘"라고 하면, 이 저장소의 `CLAUDE.md`를 따라 설치 안내서를 읽고 한 단계씩 같이 진행합니다.
+> **Claude Code에게 맡기기:** 클론한 폴더에서 Claude Code를 열고 "docs/INSTALL.md를 읽고 이 앱 설치하는 거 도와줘"라고 하면, 설치 안내서를 따라 한 단계씩 같이 진행합니다.
 
 ## 처음 쓰기
 
