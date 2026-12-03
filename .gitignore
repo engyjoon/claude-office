@@ -7,3 +7,6 @@ DerivedData/
 build/
 App/Generated/
 .swiftpm/
+
+# 로컬 전용 Claude Code 지침(원격 저장소에서 관리하지 않음)
+CLAUDE.md
